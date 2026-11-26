@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skyline Courier — Island Mail Run</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0c1a2b;
+    font-family: 'Segoe UI', Arial, sans-serif; color: #fff; }
+  #game-canvas { position: fixed; inset: 0; }
+  #game-canvas canvas { display: block; }
+  .hud { position: fixed; z-index: 5; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+  #hud-top-left { top: 14px; left: 16px; font-size: 15px; line-height: 1.7; }
+  #hud-top-left b { color: #ffb020; font-size: 20px; }
+  #hud-top-right { top: 14px; right: 16px; text-align: right; font-size: 15px; line-height: 1.7; }
+  #hud-top-right b { color: #7fe0ff; font-size: 20px; }
+  #hud-bottom { bottom: 14px; left: 16px; font-size: 14px; line-height: 1.6; }
+  #attitude { position: fixed; right: 16px; bottom: 14px; z-index: 5;
+    border: 2px solid rgba(255,255,255,.75); border-radius: 50%; background: #223; }
+  #hud-msg { position: fixed; top: 22%; left: 50%; transform: translateX(-50%); z-index: 5;
+    font-size: 22px; font-weight: bold; color: #ffd76a; text-shadow: 0 2px 6px rgba(0,0,0,.8);
+    opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap; }
+  .screen { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(8, 20, 36, 0.72); }
+  .screen h1 { font-size: 56px; margin: 0 0 6px; letter-spacing: 2px; color: #ffd76a; }
+  .screen h2 { font-size: 20px; margin: 0 0 22px; font-weight: normal; color: #bfe3ff; }
+  .screen p { max-width: 560px; line-height: 1.75; font-size: 16px; margin: 6px 0; }
+  .screen .keys { color: #9fd0ff; }
+  .screen button { margin-top: 26px; padding: 14px 44px; font-size: 20px; font-weight: bold;
+    color: #10233a; background: #ffb020; border: none; border-radius: 8px; cursor: pointer; }
+  .screen button:hover { background: #ffc94d; }
+  .screen .stat { font-size: 26px; color: #ffd76a; }
+  #screen-crash, #screen-done { display: none; }
+</style>
+</head>
+<body>
+<div id="game-canvas"></div>
+
+<div class="hud" id="hud-top-left">
+  SPD <b id="hud-speed">0 kt</b><br>
+  ALT <b id="hud-alt">0 ft</b><br>
+  HDG <b id="hud-hdg">000°</b>
+</div>
+<div class="hud" id="hud-top-right">
+  SCORE <b id="hud-score">0</b><br>
+  RINGS <b id="hud-rings">0 / 6</b><br>
+  TIME <b id="hud-time">00:00</b>
+</div>
+<div class="hud" id="hud-bottom">
+  THR <span id="hud-thr">0%</span> &nbsp; FUEL <span id="hud-fuel">100%</span><br>
+  <span class="keys">W/S throttle · ←/→ roll · ↑/↓ pitch · A/D rudder · R restart · M mute</span>
+</div>
+<canvas id="attitude" width="120" height="120"></canvas>
+<div id="hud-msg"></div>
+
+<div class="screen" id="screen-menu">
+  <h1>SKYLINE COURIER</h1>
+  <h2>Island Mail Run — fly the ring course around Paloma Island</h2>
+  <p>Throttle up on the runway, lift off, and thread all six glowing rings in order.
+     Quick gates pay a time bonus. Land back on the runway to refuel — and mind
+     the fuel gauge, the mountains, and the sea.</p>
+  <p class="keys">W/S throttle &nbsp;·&nbsp; Arrow keys pitch &amp; roll &nbsp;·&nbsp; A/D rudder &nbsp;·&nbsp; R restart</p>
+  <button id="btn-start">TAKE OFF</button>
+</div>
+
+<div class="screen" id="screen-crash">
+  <h1>CRASHED</h1>
+  <p id="crash-reason">You hit the ground.</p>
+  <p>Score <span class="stat" id="crash-score"></span> — the mail will wait. Try again?</p>
+  <button id="btn-retry">FLY AGAIN (R)</button>
+</div>
+
+<div class="screen" id="screen-done">
+  <h1>COURSE COMPLETE</h1>
+  <p>All six rings flown. The island mail is delivered.</p>
+  <p>Score <span class="stat" id="done-score">0</span> &nbsp;·&nbsp; Time <span class="stat" id="done-time">00:00</span></p>
+  <button id="btn-again">FLY IT AGAIN (R)</button>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/plane.js"></script>
+<script src="src/rings.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

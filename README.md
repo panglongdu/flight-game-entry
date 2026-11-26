@@ -2,7 +2,7 @@
 
 [![make.fun](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
 [![rank](https://make.fun/badge/best-flight-game-20261126-0057/panglongdu/flight-game-entry/rank.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
-[![reward](https://make.fun/badge/best-flight-game-20261126-0057/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
+[![reward](https://make.fun/badge/best-flight-game-20261126-0057/panglongdu/flight-game-entry/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057)
 
 A 3D flight game built for the [make.fun best flight game bounty](https://make.fun/bounty/best-flight-game-20261126-0057).
 
